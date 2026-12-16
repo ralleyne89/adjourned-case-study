@@ -240,3 +240,5 @@ tr.is-missed th, tr.is-missed td { background: rgba(248, 198, 125, 0.05); }
   .eval-table.stack-sm th { grid-column: 1 / -1; }
   .eval-table.stack-sm td.num { text-align: left; }
 }
+
+.screens-note { color: var(--muted); font-size: 0.95rem; max-width: 62ch; margin: 1rem 0 0; }

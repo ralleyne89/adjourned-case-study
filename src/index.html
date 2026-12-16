@@ -303,6 +303,7 @@
     <div class="screens">
 {{SCREENS}}
     </div>
+    <p class="screens-note reveal">Screens and the demo video were captured from the app running a demo workspace of sample meetings on December 15, 2026. The Northwind brief was prepared live by the local model during the capture.</p>
     <div class="proof-stats reveal">
       <p class="proof-stat"><span class="big">{{TEST_COUNT}}</span><span>automated tests in the Swift suite, run with <code>swift test</code></span></p>
       <p class="proof-stat"><span class="big">{{EVAL_MET}}</span><span>eval targets met on the labeled set</span></p>
@@ -316,6 +317,7 @@
           <li>The labeled eval ran end to end against the local model, through the app's own code. Results above.</li>
           <li>The guardrail check blocked every hostile owner and date.</li>
           <li>The Reminders hand-off metric test fails without its hook and passes with it.</li>
+          <li>An owner edit made in the real interface counted as a review on the Quality screen.</li>
           <li>The packaged app passed strict code-signature verification.</li>
         </ul>
       </div>

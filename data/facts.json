@@ -1,11 +1,11 @@
 {
-  "testCount": "TODO_TEST_COUNT",
+  "testCount": "202",
   "evalReading": {
     "forRun": "2026-12-16T03:13:28Z",
     "paragraphs": [
       "Most remaining notes are blanks: an owner or deadline the app left empty where a careful reader would fill it in. In the split-across-lines meetings that is the known cost of the same-line guardrail. The gap counter puts each blank in front of the user, and a blank the user fills in is safer than a guess.",
       "The extra decisions restate something that isn't a new decision, such as “Alex is out this sprint” or a parked question. They cost review time but don't mislead.",
-      "An earlier run the same day missed one target: in a meeting where the team said “scratch that” about a blog post, the cancellation became the action “Drop the blog post.” This run did not repeat it. One clean run is a small sample, so I'd re-run the set several times before calling it fixed."
+      "The first scored run missed one target: in a meeting where the team said “let’s drop the blog post,” the model turned the cancellation into an action. I changed the prompt so a withdrawn task is never an action and an agreed cancellation becomes a decision. That meeting failed before the change and passes after it. A full rerun met every target, and a third run gave identical accuracy numbers, because extraction runs at temperature 0. The fix had a cost I accepted: deadline accuracy went from 94% to 91%, and every new miss is a blank the review screen flags, not a wrong date."
     ]
   }
 }
