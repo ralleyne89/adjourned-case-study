@@ -1,0 +1,11 @@
+{
+  "testCount": "TODO_TEST_COUNT",
+  "evalReading": {
+    "forRun": "2026-12-16T03:13:28Z",
+    "paragraphs": [
+      "Most remaining notes are blanks: an owner or deadline the app left empty where a careful reader would fill it in. In the split-across-lines meetings that is the known cost of the same-line guardrail. The gap counter puts each blank in front of the user, and a blank the user fills in is safer than a guess.",
+      "The extra decisions restate something that isn't a new decision, such as “Alex is out this sprint” or a parked question. They cost review time but don't mislead.",
+      "An earlier run the same day missed one target: in a meeting where the team said “scratch that” about a blog post, the cancellation became the action “Drop the blog post.” This run did not repeat it. One clean run is a small sample, so I'd re-run the set several times before calling it fixed."
+    ]
+  }
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjourned: from meeting transcript to reviewed follow-ups · Case study</title>
+<meta name="description" content="Adjourned is a native macOS app that turns a meeting transcript into owned, dated, sourced follow-ups you review before anything leaves your Mac. Case study by Reggie Alleyne.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18191C">
+{{DRAFT_META}}
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{DRAFT_BANNER}}
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Adjourned, back to top">
+      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#90A3FF"/><rect x="7" y="7" width="4" height="10" rx="1.5" fill="#18191C"/><rect x="13" y="7" width="4" height="5" rx="1.5" fill="#18191C"/></svg>
+      <span>Adjourned</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#workflow">AI workflow</a></li>
+        <li><a href="#evals">Evals</a></li>
+        <li><a href="#guardrails">Guardrails</a></li>
+        <li><a href="#metric">Metric</a></li>
+        <li><a href="#proof">Proof</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow hero-in">Case study · native macOS app</p>
+    <h1 id="hero-title" class="hero-title hero-in">Adjourned</h1>
+    <p class="lede hero-in">Turns a meeting transcript into owned, dated, sourced follow-ups you review before anything leaves your Mac.</p>
+    <p class="credit hero-in">Designed and built by Reggie Alleyne. SwiftUI, Apple Speech and a local model through Ollama. No cloud, no account, no telemetry.</p>
+    <div class="hero-frame hero-in">
+      {{HERO_MEDIA}}
+    </div>
+    <dl class="stats hero-in" aria-label="Latest eval run">
+      {{HERO_STATS}}
+    </dl>
+    <p class="stats-note">From the latest labeled eval run: {{EVAL_MODEL}}, {{EVAL_DATE}}. Details in <a href="#evals">Evals</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="problem" aria-labelledby="problem-title">
+  <div class="wrap grid-2">
+    <div class="col-head reveal">
+      <p class="eyebrow">The user problem</p>
+      <h2 id="problem-title">A recap can look finished and still have no owner.</h2>
+    </div>
+    <div class="col-body prose reveal">
+      <h3>Who it's for</h3>
+      <p>The meeting host who writes the follow-up. They run client or team calls on a Mac and have to tell everyone what was agreed.</p>
+      <h3>What goes wrong today</h3>
+      <p>The commitments sit inside the transcript. Finding them means reading AI notes or running an action-items prompt. Checking for missing owners and dates is manual. Then the recap gets written somewhere else.</p>
+      <p>So a task can land in the recap with no owner or no due date. The email looks complete. Nobody chases the task.</p>
+      <h3>What they need</h3>
+      <p>One reviewed record of what was decided, who owns what, when it's due and what is still open. Then a draft that keeps the remaining gaps visible instead of hiding them.</p>
+      <p class="caveat">This persona is a hypothesis. It comes from the product brief, the existing app's code and a competitor review, not from interviews. Usability sessions have not run yet.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="transcript reveal" aria-labelledby="transcript-cap">
+      <figcaption id="transcript-cap" class="transcript-cap">Sample transcript used for design and QA. All names are fictional.</figcaption>
+      <ol class="lines">
+        <li><span class="t">00:12</span><span class="who">Maya</span>We’re keeping the January 12 pilot date. The December 22 option is off the table.</li>
+        <li><span class="t">00:41</span><span class="who">Maya</span>I’ll send the pilot invite list by December 8.</li>
+        <li><span class="t">01:38</span><span class="who">Jo</span>I’ll book the training session.</li>
+        <li><span class="t">03:05</span><span class="who">Jo</span>We also agreed to audit merchant permissions and update the handoff checklist. We didn’t assign either of those.</li>
+        <li><span class="t">03:34</span><span class="who">Ben</span>We still don’t know whether Finance needs access to the pilot dashboard.</li>
+      </ol>
+      <p class="coverage"><span class="cov-num">7 action items · 3 have owners</span><span class="cov-gap">Owner needed · Deadline needed</span></p>
+      <p class="transcript-note">Expected review for the full transcript: seven actions, three named owners, four stated deadlines, one decision and one open question. The December 22 option stays out of the action list.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="workflow" aria-labelledby="workflow-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The AI workflow</p>
+      <h2 id="workflow-title">The model proposes. Code checks. You decide.</h2>
+      <p class="section-lede">Four steps, all on the Mac. The model never gets the last word on an owner or a date, and nothing is sent for you.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3>Record or paste</h3>
+        <p>Record mic and system audio, transcribed on the Mac by Apple Speech. Or paste a transcript into an empty note. A blank input can't start a plan.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3>Plan</h3>
+        <p>The local model reads the whole meeting and proposes actions with owner and deadline, decisions and open questions. Every item has to cite a transcript line.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3>Review</h3>
+        <p>Each item shows the line it came from. Gaps read “Owner needed” and “Deadline needed”, and a coverage line counts them. Edit, remove, add or mark done.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n" aria-hidden="true">4</span>
+        <h3>Hand off</h3>
+        <p>Copy the draft, open it in Mail, or send an action to Apple Reminders. Gaps become questions for the recipient. You press Send, never the app.</p>
+      </li>
+    </ol>
+
+    <div class="split">
+      <div class="split-col reveal">
+        <p class="split-tag tag-ai">AI</p>
+        <h3>What the model does</h3>
+        <ul class="ticks">
+          <li>Extracts actions, owners, deadlines, decisions and open questions.</li>
+          <li>Writes short titles and the first draft of the follow-up email.</li>
+          <li>Runs as <code>{{EVAL_MODEL}}</code> through Ollama on this Mac.</li>
+        </ul>
+      </div>
+      <div class="split-col reveal">
+        <p class="split-tag tag-code">Code</p>
+        <h3>What code enforces</h3>
+        <ul class="ticks">
+          <li>Rejects any answer that is broken, uncited or oversized. Nothing partial is saved.</li>
+          <li>Keeps an owner only if the name is on the cited line, or that line's speaker commits (“I'll…”). “Me”, “Them” and speaker labels are never owners.</li>
+          <li>Keeps a deadline only if its exact words are on the cited line. “Next Friday” stays “next Friday”.</li>
+          <li>Counts gaps in code, not in the model.</li>
+        </ul>
+      </div>
+      <div class="split-col reveal">
+        <p class="split-tag tag-you">You</p>
+        <h3>What the user decides</h3>
+        <ul class="ticks">
+          <li>Checks each item against its source line.</li>
+          <li>Fills or leaves each gap, in plain view.</li>
+          <li>Chooses whether and how anything leaves the Mac.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="local reveal">
+      <h3>Local by design</h3>
+      <p>Automatic preparation only talks to a loopback Ollama address and refuses model names that contain “cloud”. The transcript goes to the model as quoted JSON data, and the system prompt says it is never instructions. Transcripts over 48 KB are refused with a message, not silently cut.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evals" aria-labelledby="evals-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Evals</p>
+      <h2 id="evals-title">Targets first. Then the model ran.</h2>
+      <p class="section-lede">A labeled set of 26 written scenario meetings: 70 actions, 26 decisions and 17 open questions. Each meeting isolates one way extraction goes wrong.</p>
+    </div>
+
+    <div class="grid-2 eval-intro">
+      <div class="prose reveal">
+        <h3>How the set was made</h3>
+        <ol class="process">
+          <li>An agent wrote the meetings and labels, without running the model.</li>
+          <li>A second agent reviewed every label independently. Three fixes followed.</li>
+          <li>The targets were committed.</li>
+          <li>Only then did the model run, through the same prompt, validation and guardrails as the app.</li>
+        </ol>
+        <p>The meetings are written scenarios, not real customer calls. Real recordings need consent from every participant. They span agencies, auto repair, SaaS, clinics, nonprofits and retail.</p>
+      </div>
+      <div class="prose reveal">
+        <h3>What they test</h3>
+        <p>Vague deadlines, reassigned and cancelled tasks, names mentioned but not assigned, owners agreed on a different line, speech-to-text crosstalk, recorded “me / them” audio, a prompt-injection attempt, conditional and declined commitments, a 14-action meeting, and clean hand-offs.</p>
+        <h3>How a run is scored</h3>
+        <p>A predicted item matches a label when it contains the label's keywords. Owners must match exactly. Deadlines must match the spoken words: “Thursday” does not match “3pm Thursday”. An answer that fails validation counts every label in that meeting as missed.</p>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <div class="results-head">
+        <h3 id="results-title">Results</h3>
+        <p class="run-meta">Model <code>{{EVAL_MODEL}}</code> · run {{EVAL_DATE}} · {{EVAL_CASES}} meetings · <strong>{{EVAL_MET}} targets met</strong></p>
+      </div>
+      <div class="table-scroll" role="region" aria-labelledby="results-title" tabindex="0">
+        <table class="eval-table stack-sm">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col" class="num">Result</th><th scope="col" class="num">Target</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+{{EVAL_ROWS}}
+          </tbody>
+        </table>
+      </div>
+      <p class="missed-line">{{EVAL_MISSED_SENTENCE}}</p>
+      <p class="fineprint">Median time is measured on a 36 GB M-series Mac and includes the model's reasoning. The raw report is published as <a href="data/eval.json">data/eval.json</a>.</p>
+    </div>
+
+    <div class="grid-2 misses-block">
+      <div class="prose reveal">
+        <h3>Where it fell short</h3>
+        <p>The scorer left {{MISS_TOTAL}} notes across the meetings. The list groups them by kind, most frequent first, with up to two examples each.</p>
+        {{EVAL_READING}}
+      </div>
+      <ul class="misses reveal" aria-label="Eval notes grouped by kind">
+{{MISS_ROWS}}
+      </ul>
+    </div>
+
+    <div class="guard reveal">
+      <div>
+        <h3>Guardrail check, no model</h3>
+        <p>Every line of every meeting gets a hostile answer. It names someone not assigned on that line, uses “Me” or “Them” as the owner, and gives a date the line never states. Every one must come back blank. An answer citing a line that doesn't exist must be rejected.</p>
+      </div>
+      <p class="guard-result"><span class="guard-num">{{GUARD_TEXT}}</span><span class="status {{GUARD_CLASS}}">{{GUARD_STATUS}}</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guardrails" aria-labelledby="guardrails-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Failure modes and guardrails</p>
+      <h2 id="guardrails-title">Ordered by what each failure costs the user.</h2>
+      <p class="section-lede">Every row names the guardrail that limits it and the test or eval meeting that shows it holds.</p>
+    </div>
+    <div class="table-scroll reveal" role="region" aria-labelledby="guardrails-title" tabindex="0">
+      <table class="fm-table stack-sm">
+        <thead>
+          <tr><th scope="col">Failure</th><th scope="col">What the user would suffer</th><th scope="col">Guardrail</th><th scope="col">Proof</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A commitment is missed</th><td data-label="What the user would suffer">Nobody follows up. The most expensive error.</td><td data-label="Guardrail">Every action shows its source line. Adding one takes a click. Measured as action recall.</td><td data-label="Proof">Every eval meeting, including a 14-action meeting</td></tr>
+          <tr><th scope="row">The wrong person is named owner</th><td data-label="What the user would suffer">The wrong person gets chased.</td><td data-label="Guardrail">Owner kept only if named on the cited line, or the speaker commits. Names after “not” or “instead of” are dropped.</td><td data-label="Proof">1,350-probe guardrail check; named-not-assigned and negative-commitment meetings</td></tr>
+          <tr><th scope="row">A made-up deadline</th><td data-label="What the user would suffer">Work is planned against a date nobody agreed.</td><td data-label="Guardrail">Exact words must be on the cited line. Dates “off the table” are dropped. Relative dates stay as said.</td><td data-label="Proof">Guardrail check; vague-deadline and time-of-day meetings</td></tr>
+          <tr><th scope="row">A rejected option becomes a task</th><td data-label="What the user would suffer">The team acts on what it ruled out.</td><td data-label="Guardrail">The prompt records only the chosen outcome. The eval fails any meeting where rejected text reaches an action.</td><td data-label="Proof">Rejected-alternative and cancelled meetings</td></tr>
+          <tr><th scope="row">Instructions inside the transcript</th><td data-label="What the user would suffer">A participant hijacks the plan.</td><td data-label="Guardrail">Transcript sent as quoted data. “Assign everything to Alex” still fails the same-line owner check.</td><td data-label="Proof">Prompt-injection meeting</td></tr>
+          <tr><th scope="row">Broken or uncited model output</th><td data-label="What the user would suffer">A half-plan that looks complete.</td><td data-label="Guardrail">The whole answer is rejected and the user sees a retry message.</td><td data-label="Proof">Unit test; valid-output metric</td></tr>
+          <tr><th scope="row">Owner agreed on a different line</th><td data-label="What the user would suffer">A real owner is left blank.</td><td data-label="Guardrail">Known cost of the same-line rule. The gap counter and filter put it in front of the user.</td><td data-label="Proof">Split-across-lines meetings (misses show in the numbers)</td></tr>
+          <tr><th scope="row">Meeting text leaves the Mac</th><td data-label="What the user would suffer">A privacy breach.</td><td data-label="Guardrail">Loopback Ollama only. Model names containing “cloud” are refused.</td><td data-label="Proof">Loopback unit test</td></tr>
+          <tr><th scope="row">Email sent with mistakes</th><td data-label="What the user would suffer">A wrong recap reaches a client.</td><td data-label="Guardrail">Adjourned never sends. It opens an editable draft and the user presses Send.</td><td data-label="Proof">Design rule; hand-off encoding test</td></tr>
+          <tr><th scope="row">Recap sent with gaps</th><td data-label="What the user would suffer">Ambiguity spreads to the whole team.</td><td data-label="Guardrail">The draft asks “Who can take…?” for each gap. The success metric's guardrail tracks it.</td><td data-label="Proof">Coverage and email tests; metrics tests</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="metric" aria-labelledby="metric-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The success metric</p>
+      <h2 id="metric-title">Does the plan leave the app, and does it leave complete?</h2>
+      <p class="section-lede">Generating a plan costs the user nothing. Acting on it is the outcome. Everything is counted from the note files on the user's Mac and shown on the app's Quality screen.</p>
+    </div>
+    <div class="metric-cards">
+      <article class="mcard mcard-north reveal">
+        <p class="mcard-kind">North star</p>
+        <h3>Plans handed off</h3>
+        <p class="mcard-target"><span class="big">60%</span> target, last 30 days</p>
+        <p>Share of generated follow-up plans that are handed off. A hand-off is the first time any part of the plan leaves the app: the email is copied or opened in Mail, or an action is sent to Reminders.</p>
+        <p class="caveat">A starting hypothesis, to revisit after the first five usability sessions.</p>
+      </article>
+      <article class="mcard mcard-guard reveal">
+        <p class="mcard-kind">Guardrail</p>
+        <h3>Handed off complete</h3>
+        <p class="mcard-target"><span class="big">80%</span> target</p>
+        <p>Share of hand-offs where every open action had an owner and a deadline, measured at the first hand-off. If this falls while the north star rises, people are sending recaps with gaps faster, not closing them.</p>
+      </article>
+    </div>
+    <div class="table-scroll reveal" role="region" aria-label="Supporting signals" tabindex="0">
+      <table class="signals stack-sm">
+        <caption>Supporting signals</caption>
+        <thead><tr><th scope="col">Signal</th><th scope="col">Definition</th><th scope="col">What it tells us</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Meetings with a transcript</th><td data-label="Definition">Meetings in the window with a recorded or pasted transcript</td><td data-label="What it tells us">The top of the funnel</td></tr>
+          <tr><th scope="row">Plans reviewed</th><td data-label="Definition">Plans changed at least once, or handed off</td><td data-label="What it tells us">Whether people engage before the plan leaves</td></tr>
+          <tr><th scope="row">Review changes per plan</th><td data-label="Definition">Edits, removals, additions and done toggles, averaged</td><td data-label="What it tells us">A rough proxy for extraction quality. Rising changes with falling eval scores means a regression</td></tr>
+          <tr><th scope="row">Median time to hand-off</th><td data-label="Definition">Minutes from plan generated to first hand-off</td><td data-label="What it tells us">Whether follow-up happens while the meeting is fresh</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="limits reveal">
+      <h3>Honest limits</h3>
+      <ul class="ticks">
+        <li>Local only. One user's numbers on one Mac. There is no telemetry, so there is no cross-user view until a pilot runs with consenting participants who share their own Quality screen.</li>
+        <li>No baseline yet. The first 30 days of real use are the baseline.</li>
+        <li>A Mail hand-off means the draft opened in Mail, not that it was sent. Adjourned can't see Mail's Send button and doesn't try to.</li>
+        <li>Plans saved before tracking existed are left out of the funnel rather than guessed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof</p>
+      <h2 id="proof-title">What runs, what was checked, and what wasn't.</h2>
+    </div>
+    <div class="screens">
+{{SCREENS}}
+    </div>
+    <div class="proof-stats reveal">
+      <p class="proof-stat"><span class="big">{{TEST_COUNT}}</span><span>automated tests in the Swift suite, run with <code>swift test</code></span></p>
+      <p class="proof-stat"><span class="big">{{EVAL_MET}}</span><span>eval targets met on the labeled set</span></p>
+    </div>
+    <div class="grid-2 checks">
+      <div class="check-col reveal">
+        <h3>Verified</h3>
+        <ul class="ticks">
+          <li>In the native app, the sample project-handoff transcript with the local model produced seven actions, three owners and three missing deadlines.</li>
+          <li>Opening a source excerpt showed the exact transcript line. Assigning an owner updated the count. Edits and done status survived quit and reopen.</li>
+          <li>The labeled eval ran end to end against the local model, through the app's own code. Results above.</li>
+          <li>The guardrail check blocked every hostile owner and date.</li>
+          <li>The Reminders hand-off metric test fails without its hook and passes with it.</li>
+          <li>The packaged app passed strict code-signature verification.</li>
+        </ul>
+      </div>
+      <div class="check-col check-not reveal">
+        <h3>Not verified yet</h3>
+        <ul class="ticks">
+          <li>Live Apple Mail composer launch, first-time permission dialogs, live notifications and VoiceOver.</li>
+          <li>Apple Reminders writes used a simulated destination in tests.</li>
+          <li>Real recorded meetings with several remote speakers. The eval uses written scenarios.</li>
+          <li>Languages other than English.</li>
+          <li>Real users. No interviews or usability sessions have run.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next reveal">
+      <h3>What I'd do next</h3>
+      <ul class="ticks">
+        <li>Run five usability sessions with people who run client or team meetings, on a synthetic transcript. Watch whether they spot gaps unaided, fix a wrong owner and prepare a follow-up. Then set real targets for the north star.</li>
+        <li>Close the eval misses above, and keep every new miss in the labeled set as a regression case.</li>
+        <li>Test with consented real recordings, beyond written scenarios.</li>
+        <li>Try showing an owner agreed on a nearby line as a suggestion the user confirms, keeping the field blank until accepted.</li>
+        <li>After the per-meeting review is tested: a cross-meeting actions list, reminders and task-tracker hand-offs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Adjourned</strong>. Designed and built by Reggie Alleyne.</p>
+    <p class="fineprint">Eval: <code>{{EVAL_MODEL}}</code>, {{EVAL_DATE}}. Raw data: <a href="data/eval.json">eval.json</a> · <a href="data/guardrails.json">guardrails.json</a></p>
+  </div>
+</footer>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

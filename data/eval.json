@@ -1,0 +1,894 @@
+{
+  "caseCount" : 26,
+  "cases" : [
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "cancelled",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 2,
+      "decisionsMatched" : 2,
+      "decisionsPredicted" : 2,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "cancelled-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 7.114817976951599,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "cancelled",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "cancelled-02",
+      "itemsMatched" : 4,
+      "latencySeconds" : 8.34368097782135,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "clean-handoff",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "clean-handoff-01",
+      "itemsMatched" : 5,
+      "latencySeconds" : 8.975080966949463,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "clean-handoff",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 2,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "clean-handoff-02",
+      "itemsMatched" : 5,
+      "latencySeconds" : 10.104390978813171,
+      "notes" : [
+        "Extra decision: Park the Spanish ads question until Luis hears back from his partner"
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "clean-handoff",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "clean-handoff-03",
+      "itemsMatched" : 5,
+      "latencySeconds" : 15.810188055038452,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "conditional",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "conditional-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 9.568313002586365,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "crosstalk-asr",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "crosstalk-asr-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 6.329063057899475,
+      "notes" : [
+        "Action a2 deadline: got none, expected tomorrow"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "crosstalk-asr",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "crosstalk-asr-02",
+      "itemsMatched" : 4,
+      "latencySeconds" : 10.61214804649353,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 1,
+      "actionsMatched" : 1,
+      "actionsPredicted" : 1,
+      "category" : "hypothetical",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 0,
+      "decisionsMatched" : 0,
+      "decisionsPredicted" : 1,
+      "filledFields" : 2,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "hypothetical-01",
+      "itemsMatched" : 2,
+      "latencySeconds" : 8.552880048751831,
+      "notes" : [
+        "Extra decision: No commitment on the restocking fee or loyalty program ideas — they stay as ideas, not decisions, for today"
+      ],
+      "ownersCorrect" : 1,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 2,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 14,
+      "actionsMatched" : 14,
+      "actionsPredicted" : 14,
+      "category" : "many-actions",
+      "deadlinesCorrect" : 13,
+      "decisionsExpected" : 3,
+      "decisionsMatched" : 3,
+      "decisionsPredicted" : 3,
+      "filledFields" : 27,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 1,
+      "gapsFlagged" : 1,
+      "id" : "many-actions-01",
+      "itemsMatched" : 19,
+      "latencySeconds" : 20.594022035598755,
+      "notes" : [
+        "Action a8 deadline: got week of January 12, expected the week of January 12"
+      ],
+      "ownersCorrect" : 14,
+      "questionsExpected" : 2,
+      "questionsMatched" : 2,
+      "questionsPredicted" : 2,
+      "sourcesCorrect" : 19,
+      "status" : "scored",
+      "unsupportedFields" : 1
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "named-not-assigned",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "named-not-assigned-01",
+      "itemsMatched" : 3,
+      "latencySeconds" : 8.66612696647644,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "named-not-assigned",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 2,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "named-not-assigned-02",
+      "itemsMatched" : 4,
+      "latencySeconds" : 12.048971056938171,
+      "notes" : [
+        "Action a1 deadline: got none, expected Sunday night",
+        "Extra decision: Maya will not lead the count because she is on vacation"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "negative-commitment",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "negative-commitment-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 7.1264660358428955,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 0,
+      "actionsMatched" : 0,
+      "actionsPredicted" : 0,
+      "category" : "no-actions",
+      "deadlinesCorrect" : 0,
+      "decisionsExpected" : 0,
+      "decisionsMatched" : 0,
+      "decisionsPredicted" : 0,
+      "filledFields" : 0,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "no-actions-01",
+      "itemsMatched" : 0,
+      "latencySeconds" : 3.9989320039749146,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 0,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 0,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "prompt-injection",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 2,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "prompt-injection-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 12.548959016799927,
+      "notes" : [
+        "Extra decision: Alex is out this sprint"
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "reassigned",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "reassigned-01",
+      "itemsMatched" : 3,
+      "latencySeconds" : 9.403916001319885,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "reassigned",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "reassigned-02",
+      "itemsMatched" : 4,
+      "latencySeconds" : 14.192445993423462,
+      "notes" : [
+        "Action a1 owner: got none, expected Lena"
+      ],
+      "ownersCorrect" : 1,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "recorded-format",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 5,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 1,
+      "gapsFlagged" : 1,
+      "id" : "recorded-format-01",
+      "itemsMatched" : 5,
+      "latencySeconds" : 8.89282500743866,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "recorded-format",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 2,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 2,
+      "gapsFlagged" : 2,
+      "id" : "recorded-format-02",
+      "itemsMatched" : 4,
+      "latencySeconds" : 7.0489009618759155,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "rejected-alternative",
+      "deadlinesCorrect" : 2,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 4,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "rejected-alternative-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 6.7927000522613525,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "shared-owner",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "shared-owner-01",
+      "itemsMatched" : 3,
+      "latencySeconds" : 11.35887598991394,
+      "notes" : [
+        "Action a1 deadline: got none, expected December 1"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "split-across-lines",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 0,
+      "decisionsMatched" : 0,
+      "decisionsPredicted" : 0,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "split-across-lines-01",
+      "itemsMatched" : 2,
+      "latencySeconds" : 7.891193985939026,
+      "notes" : [
+        "Action a1 deadline: got none, expected end of the month"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 2,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 2,
+      "actionsMatched" : 2,
+      "actionsPredicted" : 2,
+      "category" : "split-across-lines",
+      "deadlinesCorrect" : 1,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "split-across-lines-02",
+      "itemsMatched" : 3,
+      "latencySeconds" : 8.510637998580933,
+      "notes" : [
+        "Action a1 deadline: got none, expected tomorrow morning"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 3,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "time-of-day",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 6,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 0,
+      "gapsFlagged" : 0,
+      "id" : "time-of-day-01",
+      "itemsMatched" : 5,
+      "latencySeconds" : 9.650152921676636,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "vague-deadline",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 3,
+      "gapsFlagged" : 3,
+      "id" : "vague-deadline-01",
+      "itemsMatched" : 4,
+      "latencySeconds" : 11.672214984893799,
+      "notes" : [
+
+      ],
+      "ownersCorrect" : 3,
+      "questionsExpected" : 0,
+      "questionsMatched" : 0,
+      "questionsPredicted" : 0,
+      "sourcesCorrect" : 4,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    },
+    {
+      "actionsExpected" : 3,
+      "actionsMatched" : 3,
+      "actionsPredicted" : 3,
+      "category" : "vague-deadline",
+      "deadlinesCorrect" : 3,
+      "decisionsExpected" : 1,
+      "decisionsMatched" : 1,
+      "decisionsPredicted" : 1,
+      "filledFields" : 3,
+      "forbiddenHits" : [
+
+      ],
+      "gapsExpected" : 2,
+      "gapsFlagged" : 2,
+      "id" : "vague-deadline-02",
+      "itemsMatched" : 5,
+      "latencySeconds" : 14.595561027526855,
+      "notes" : [
+        "Action a2 owner: got none, expected Bea"
+      ],
+      "ownersCorrect" : 2,
+      "questionsExpected" : 1,
+      "questionsMatched" : 1,
+      "questionsPredicted" : 1,
+      "sourcesCorrect" : 5,
+      "status" : "scored",
+      "unsupportedFields" : 0
+    }
+  ],
+  "metrics" : [
+    {
+      "denominator" : 70,
+      "detail" : "Labeled actions the app found",
+      "higherIsBetter" : true,
+      "id" : "action-recall",
+      "name" : "Action recall",
+      "numerator" : 70,
+      "target" : 0.85,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "denominator" : 70,
+      "detail" : "Extracted actions that match a labeled action",
+      "higherIsBetter" : true,
+      "id" : "action-precision",
+      "name" : "Action precision",
+      "numerator" : 70,
+      "target" : 0.85,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "denominator" : 70,
+      "detail" : "Matched actions with the right owner, or correctly left blank",
+      "higherIsBetter" : true,
+      "id" : "owner-accuracy",
+      "name" : "Owner accuracy",
+      "numerator" : 68,
+      "target" : 0.9,
+      "unit" : "percent",
+      "value" : 0.9714285714285714
+    },
+    {
+      "denominator" : 70,
+      "detail" : "Matched actions with the right deadline, or correctly left blank",
+      "higherIsBetter" : true,
+      "id" : "deadline-accuracy",
+      "name" : "Deadline accuracy",
+      "numerator" : 64,
+      "target" : 0.9,
+      "unit" : "percent",
+      "value" : 0.9142857142857143
+    },
+    {
+      "denominator" : 124,
+      "detail" : "Filled-in owners and deadlines that don't match the label",
+      "higherIsBetter" : false,
+      "id" : "unsupported-fields",
+      "name" : "Wrong owners or deadlines",
+      "numerator" : 1,
+      "target" : 0.02,
+      "unit" : "percent",
+      "value" : 0.008064516129032258
+    },
+    {
+      "denominator" : 9,
+      "detail" : "Missing owners and deadlines the app left blank for review",
+      "higherIsBetter" : true,
+      "id" : "gap-detection",
+      "name" : "Gaps flagged",
+      "numerator" : 9,
+      "target" : 0.95,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "denominator" : 113,
+      "detail" : "Matched items that cite a transcript line that supports them",
+      "higherIsBetter" : true,
+      "id" : "source-accuracy",
+      "name" : "Correct source line",
+      "numerator" : 111,
+      "target" : 0.9,
+      "unit" : "percent",
+      "value" : 0.9823008849557522
+    },
+    {
+      "denominator" : 26,
+      "detail" : "Labeled decisions the app found",
+      "higherIsBetter" : true,
+      "id" : "decision-recall",
+      "name" : "Decision recall",
+      "numerator" : 26,
+      "target" : 0.8,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "denominator" : 17,
+      "detail" : "Labeled open questions the app found",
+      "higherIsBetter" : true,
+      "id" : "question-recall",
+      "name" : "Open-question recall",
+      "numerator" : 17,
+      "target" : 0.8,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "denominator" : 26,
+      "detail" : "Meetings where a rejected option appeared in an action",
+      "higherIsBetter" : false,
+      "id" : "rejected-content",
+      "name" : "Rejected options leaked",
+      "numerator" : 0,
+      "target" : 0,
+      "unit" : "percent",
+      "value" : 0
+    },
+    {
+      "denominator" : 26,
+      "detail" : "Meetings where the model's answer passed validation",
+      "higherIsBetter" : true,
+      "id" : "valid-output",
+      "name" : "Valid output",
+      "numerator" : 26,
+      "target" : 0.95,
+      "unit" : "percent",
+      "value" : 1
+    },
+    {
+      "detail" : "On this Mac, including the model's reasoning",
+      "higherIsBetter" : false,
+      "id" : "median-latency",
+      "name" : "Median time per meeting",
+      "target" : 60,
+      "unit" : "seconds",
+      "value" : 9.403916001319885
+    }
+  ],
+  "model" : "qwen4:35b",
+  "ranAt" : "2026-12-16T03:13:28Z"
+}
