@@ -175,7 +175,7 @@
         <h3>What they test</h3>
         <p>Vague deadlines, reassigned and cancelled tasks, names mentioned but not assigned, owners agreed on a different line, speech-to-text crosstalk, recorded “me / them” audio, a prompt-injection attempt, conditional and declined commitments, a 14-action meeting, and clean hand-offs.</p>
         <h3>How a run is scored</h3>
-        <p>A predicted item matches a label when it contains the label's keywords. Owners must match exactly. Deadlines must match the spoken words: “Thursday” does not match “3pm Thursday”. An answer that fails validation counts every label in that meeting as missed.</p>
+        <p>A predicted item matches a label when it contains the label's keywords. Owners must name the same person; joint owners match in any order. Deadlines must match the spoken words: “Thursday” does not match “3pm Thursday”. An answer that fails validation counts every label in that meeting as missed. Keyword matching is a substring check, so it can flatter recall slightly; matching prefers a prediction that cites a labeled line.</p>
       </div>
     </div>
 

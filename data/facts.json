@@ -1,11 +1,12 @@
 {
-  "testCount": "202",
+  "testCount": "205",
   "evalReading": {
-    "forRun": "2026-12-16T03:13:28Z",
+    "forRun": "2026-12-16T04:06:21Z",
     "paragraphs": [
       "Most remaining notes are blanks: an owner or deadline the app left empty where a careful reader would fill it in. In the split-across-lines meetings that is the known cost of the same-line guardrail. The gap counter puts each blank in front of the user, and a blank the user fills in is safer than a guess.",
-      "The extra decisions restate something that isn't a new decision, such as “Alex is out this sprint” or a parked question. They cost review time but don't mislead.",
-      "The first scored run missed one target: in a meeting where the team said “let’s drop the blog post,” the model turned the cancellation into an action. I changed the prompt so a withdrawn task is never an action and an agreed cancellation becomes a decision. That meeting failed before the change and passes after it. A full rerun met every target, and a third run gave identical accuracy numbers, because extraction runs at temperature 0. The fix had a cost I accepted: deadline accuracy went from 94% to 91%, and every new miss is a blank the review screen flags, not a wrong date."
+      "The extra decisions restate something that isn't a new decision, such as a parked question. They cost review time but don't mislead.",
+      "Getting here took six runs, and the history is in the repo. The first run turned a cancelled blog post into an action. My first fix quoted that meeting's own words, and an independent reviewer caught that it was tuned to the test. With general wording the leak came back. The final prompt asks the model to read the whole meeting and keep only tasks still agreed at the end, which passes the main set.",
+      "To check that it generalizes, a separate agent wrote 8 held-out meetings without seeing the prompt, with cancellations phrased in new ways. They found one more bug: the model sometimes labels a decision with the wrong key, and the strict decoder threw the whole plan away. With that fixed, the held-out set meets all 12 targets: 19 of 19 actions, with no wrong owners or deadlines. The held-out set has now been used to find a bug, so the next prompt change needs a fresh one."
     ]
   }
 }
